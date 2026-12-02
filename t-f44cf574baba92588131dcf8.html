@@ -3,566 +3,590 @@
 <meta http-equiv="refresh" content="600">
 <meta name="robots" content="noindex,nofollow">
 <title>Qué llega de Ingeniería</title><style>
+:root{
+  --bg:#0b1220; --panel:#121c30; --panel2:#1a2438; --line:#1e2a44; --line2:#24334f;
+  --ink:#e8eefc; --ink2:#a9bad4; --muted:#8296b8; --faint:#5b6e8c;
+  --accent:#60a5fa; --bom:#60a5fa; --plano:#a78bfa;
+  --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444;
+  --ok-bg:#12331f; --warn-bg:#2a1f0c; --bad-bg:#2d1618;
+  --ok-tx:#7fe0a0; --warn-tx:#f0b055; --bad-tx:#ff8a8a;
+  --f:'Segoe UI',system-ui,-apple-system,sans-serif;
+  --mono:Consolas,'Cascadia Mono',ui-monospace,monospace;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#0b1220;color:#e8eefc;font-family:'Segoe UI',system-ui,sans-serif;
-padding:20px 26px 60px;line-height:1.35}
-header{display:flex;justify-content:space-between;align-items:baseline;
-border-bottom:2px solid #1e2a44;padding-bottom:10px;margin-bottom:18px;flex-wrap:wrap;gap:8px}
-h1{font-size:25px;letter-spacing:-.5px}
-h1 span{color:#60a5fa}
-.upd{font-size:13px;color:#8296b8}
-h2{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:#8296b8;
-margin:28px 0 10px;font-weight:600}
-h2 em{font-style:normal;font-weight:400;text-transform:none;letter-spacing:0;
-color:#5b6e8c;margin-left:10px;font-size:11px}
-.card{background:#121c30;border:1px solid #1e2a44;border-radius:11px;padding:14px 16px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:13px}
-.big{font-size:38px;font-weight:700;line-height:1.05}
-.sub{font-size:13px;color:#a9bad4;margin-top:4px}
-.mini{font-size:11px;color:#5b6e8c;margin-top:8px;line-height:1.45}
-.rojo{color:#ef4444}.ambar{color:#f59e0b}.verde{color:#22c55e}.gris{color:#5b6e8c}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:#7d90ad;
-text-align:left;padding:6px 7px;border-bottom:1px solid #24334f;font-weight:700;white-space:nowrap}
-th em{font-style:normal;font-weight:400;text-transform:none;letter-spacing:0;
-color:#5b6e8c;margin-left:6px}
-.como{background:#111b2e;border:1px solid #24334f;border-radius:11px;
-padding:13px 17px;margin-bottom:15px;font-size:14px;line-height:1.55;color:#c3d2e8}
-.como b{color:#fff}
-.leyenda{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:11px;
-font-size:11.5px;color:#7d90ad}
-.leyenda .cel{display:inline-block;margin-left:14px;padding:3px 9px;font-size:11px}
-.leyenda .cel:first-child{margin-left:0}
-td{padding:6px 7px;border-bottom:1px solid #1a2438;vertical-align:top}
-tr:last-child td{border-bottom:none}
-.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.mut{color:#8296b8}
-.nm{white-space:nowrap;font-weight:600}
-.nm small{display:block;font-weight:400;font-size:10.5px;color:#5b6e8c}
-.pill{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:9px;
-white-space:nowrap;font-weight:600}
-.p-rojo{background:#4a1620;color:#ff8a8a}
-.p-ambar{background:#4a3410;color:#ffc25c}
-.p-verde{background:#12331f;color:#7fe0a0}
-.p-gris{background:#1a2438;color:#7d90ad}
-.p-azul{background:#152743;color:#8fc0ff}
-.cel{text-align:center;border-radius:5px;padding:5px 3px;font-weight:600;
-font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.c-rojo{background:#4a1620;color:#ff8a8a}
-.c-ambar{background:#4a3410;color:#ffc25c}
-.c-verde{background:#12331f;color:#7fe0a0}
-.c-azul{background:#152743;color:#8fc0ff}
-.c-gris{background:#141c2c;color:#3c4a61}
-.c-planta{background:#2a1f45;color:#c4b5fd}
-.hm th{text-align:center}
-.hm th.izq{text-align:left}
-.sem{margin-bottom:12px}
-.sem .cab{font-size:11px;text-transform:uppercase;letter-spacing:.8px;
-color:#7d90ad;font-weight:700;margin-bottom:6px}
-.sem .cab span{color:#5b6e8c;font-weight:400;text-transform:none;
-letter-spacing:0;margin-left:8px}
-.sem.hoy .cab{color:#60a5fa}
-.sem .cab.rojo{color:#ef4444}
-.chip{display:inline-block;background:#121c30;border:1px solid #1e2a44;
-border-radius:8px;padding:5px 10px;margin:0 6px 6px 0;font-size:12.5px}
-.chip b{font-weight:600}
-.chip .d{color:#7d90ad;font-size:11px;margin-left:7px}
-.chip.rojo{border-color:#5b1d28}.chip.ambar{border-color:#5b4415}
-.vacio{font-size:12px;color:#4a5b76;padding:3px 0 8px}
-.nota{font-size:11.5px;color:#7d90ad;margin-top:9px;line-height:1.55}
-.nota b{color:#a9bad4}
-.aviso{border-left:3px solid #ef4444;background:#1b1220;padding:10px 14px;
-border-radius:0 8px 8px 0;margin-bottom:14px;font-size:13.5px}
-.aviso.ok{border-left-color:#22c55e;background:#101d18}
-.aviso b{color:#fff}
-footer{margin-top:34px;padding-top:14px;border-top:1px solid #1e2a44;
-font-size:11.5px;color:#5b6e8c;line-height:1.6}
+html{-webkit-text-size-adjust:100%;scrollbar-color:#31405e var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:14px;
+line-height:1.45;padding:22px 28px 64px;max-width:1500px}
+::selection{background:#2b3f66;color:#fff}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+header.cab{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;
+gap:6px 16px;padding-bottom:14px;margin-bottom:20px;border-bottom:1px solid var(--line2)}
+header.cab h1{font-size:26px;font-weight:700;letter-spacing:-.4px}
+header.cab .upd{font-size:13px;color:var(--muted)}
+
+h2{font-size:20px;font-weight:650;letter-spacing:-.2px;margin:40px 0 4px;color:var(--ink)}
+.bajada{font-size:14px;color:var(--ink2);max-width:72ch;margin-bottom:14px}
+.nota{font-size:12.5px;color:var(--muted);max-width:78ch;margin-top:10px;line-height:1.5}
+.nota b{color:var(--ink2);font-weight:600}
+.vacio{font-size:13px;color:var(--muted);padding:4px 0}
+
+/* los dos flujos */
+.bom{color:var(--bom)} .plano{color:var(--plano)}
+.flujo-t{display:flex;align-items:center;gap:10px}
+.flujo-t i{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}
+.flujo-t i.bom{background:var(--bom)} .flujo-t i.plano{background:var(--plano)}
+.flujo-t i.ambos{background:linear-gradient(90deg,var(--bom) 50%,var(--plano) 50%)}
+
+/* lo que va tarde */
+.tarde{border:1px solid #5b1d28;background:#1a1016;border-radius:10px;padding:14px 16px 6px;
+margin-bottom:18px}
+.tarde h2{font-size:16px;font-weight:650;color:var(--bad-tx);margin:0 0 8px}
+.tarde td,.tarde th{border-bottom-color:#2e1820}
+.tarde table{min-width:640px}
+.altadia{font-size:13.5px;color:var(--ok-tx);margin-bottom:18px}
+
+/* como se lee */
+details.como{border:1px solid var(--line2);border-radius:10px;background:var(--panel);
+margin-bottom:8px}
+details.como>summary{cursor:pointer;list-style:none;padding:12px 16px;font-size:15px;
+font-weight:600;display:flex;align-items:center;gap:10px}
+details.como>summary::-webkit-details-marker{display:none}
+details.como>summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--muted);
+border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .18s ease-out;
+flex:none;margin-right:2px}
+details.como[open]>summary::before{transform:rotate(45deg)}
+details.como>summary span{font-weight:400;color:var(--muted);font-size:13px}
+.como-cuerpo{padding:4px 16px 16px}
+.diagrama{width:100%;max-width:1060px;height:auto;display:block}
+.diagrama text{font-family:var(--f);fill:var(--ink2);font-size:14px}
+.diagrama .fin{fill:var(--ink);font-weight:650;font-size:15px}
+.diagrama .tenue{fill:var(--muted);font-size:12.5px;font-style:italic}
+.vertical{display:none}
+.vertical ol{list-style:none;border-left:2px solid var(--bom);margin:4px 0 0 6px;padding-left:16px}
+.vertical ol.plano{border-left-color:var(--plano)}
+.vertical li{position:relative;padding:3px 0 9px;font-size:14px;color:var(--ink2)}
+.vertical li::before{content:"";position:absolute;left:-23px;top:8px;width:10px;height:10px;
+border-radius:50%;background:var(--bg);border:2px solid var(--bom)}
+.vertical ol.plano li::before{border-color:var(--plano)}
+.vertical .junta{margin:6px 0 0 0;font-weight:650;color:var(--ink)}
+.defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 28px;
+margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.defs dt{font-weight:650;font-size:14px;margin-bottom:3px;display:flex;align-items:center;gap:8px}
+.defs dd{font-size:13px;color:var(--ink2);line-height:1.5}
+
+/* matrices */
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+th{font-weight:600;text-align:left;color:var(--ink2);font-size:12.5px;vertical-align:bottom;
+padding:8px 6px;border-bottom:1px solid var(--line2)}
+td{padding:6px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+.mx{min-width:820px}
+.mx th.pr{text-align:center;min-width:96px;max-width:150px;line-height:1.25}
+.mx th.pr .n{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-bottom:2px}
+.mx th.pr small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+.origen{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:600;padding:1px 6px;
+border-radius:4px;border:1px solid var(--line2);color:var(--ink2)}
+.origen.prov{border-color:#5b4415;color:var(--warn-tx)}
+.mx th:first-child,.mx td:first-child{position:sticky;left:0;background:var(--bg);z-index:1;
+text-align:left;min-width:188px;box-shadow:1px 0 0 var(--line)}
+.mx .total{border-left:1px solid var(--line2)}
+.eq b{font-weight:650;font-size:14px;display:block}
+.eq small{display:block;color:var(--muted);font-size:12px;line-height:1.35}
+.eq small.extra{color:var(--warn-tx)}
+.c{text-align:center;padding:4px 5px}
+.s{display:block;border-radius:6px;padding:6px 4px;font-weight:650;font-size:12.5px;
+font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.3}
+.s small{display:block;font-weight:500;font-size:11.5px;margin-top:2px;line-height:1.3}
+.s-ya{background:var(--ok-bg);color:var(--ok-tx)}
+.s-fecha{background:#152743;color:#8fc0ff}
+.s-riesgo{background:#4a3410;color:#ffc25c}
+.s-tarde{background:#4a1620;color:#ff8a8a}
+.s-sin{background:var(--panel2);color:var(--muted)}
+.s-planta{background:var(--panel2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.s-na{color:var(--muted);font-weight:400}
+.s small .bom{color:#8fc0ff} .s small .plano{color:#c4b5fd}
+.s-tarde small .bom,.s-tarde small .plano,.s-riesgo small .bom,.s-riesgo small .plano{color:inherit}
+.cli{font-size:12.5px;color:var(--muted)}
+.cli.rojo{color:var(--bad-tx);font-weight:600}
+
+.clave{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:12.5px;color:var(--ink2)}
+.clave span{display:inline-flex;align-items:center;gap:7px}
+.clave .s{display:inline-block;padding:2px 8px;font-size:11.5px}
+
+/* chasis */
+.chasis{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.chasis h3{font-size:16px;font-weight:650;margin-bottom:4px}
+.chasis>p{font-size:13.5px;color:var(--ink2);max-width:76ch;margin-bottom:12px}
+.tipos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.tipo{border:1px solid var(--line2);border-radius:9px;padding:11px 13px;background:var(--panel)}
+.tipo b{font-size:14px;font-weight:650}
+.tipo .fam{font-size:12px;color:var(--muted);margin:2px 0 8px}
+.cadena{list-style:none;margin:2px 0 0 5px;padding-left:15px;border-left:2px solid var(--line2);
+font-size:13px;color:var(--ink2)}
+.cadena li{position:relative;padding:2px 0 6px}
+.cadena li:last-child{padding-bottom:0}
+.cadena li::before{content:"";position:absolute;left:-21px;top:7px;width:8px;height:8px;
+border-radius:50%;background:var(--panel);border:2px solid var(--muted)}
+.tipo .ojo{font-size:12.5px;color:var(--warn-tx);margin-top:7px}
+.ctipo{display:block;font-size:11.5px;font-weight:600;margin-top:3px;color:var(--ink2);
+white-space:nowrap}
+
+/* semanas */
+.semanas{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.sem{border:1px solid var(--line);border-radius:9px;padding:11px 12px;background:var(--panel)}
+.sem.hoy{border-color:#2b4a7a}
+.sem.tarde-s{border-color:#5b1d28;background:#1a1016}
+.sem h3{font-size:14px;font-weight:650;margin-bottom:1px}
+.sem.tarde-s h3{color:var(--bad-tx)}
+.sem .rango{font-size:12px;color:var(--muted);margin-bottom:8px}
+.sem ul{list-style:none}
+.sem li{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:4px 0;
+border-top:1px solid var(--line)}
+.sem li:first-child{border-top:0}
+.sem li .d{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sem li.rojo .d{color:var(--bad-tx)} .sem li.ambar .d{color:var(--warn-tx)}
+
+/* listas compactas */
+.lista td{font-size:13px}
+.mut{color:var(--muted)}
+.rojo{color:var(--bad-tx)}
+details.plegado{margin-top:34px;border-top:1px solid var(--line2);padding-top:6px}
+details.plegado>summary{cursor:pointer;font-size:17px;font-weight:650;padding:10px 0;
+list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+details.plegado>summary::-webkit-details-marker{display:none}
+details.plegado>summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--muted);
+border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .18s ease-out;
+align-self:center}
+details.plegado[open]>summary::before{transform:rotate(45deg)}
+details.plegado>summary span{font-size:13.5px;font-weight:400;color:var(--muted)}
+
+footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;
+color:var(--muted);line-height:1.6;max-width:90ch}
+footer b{color:var(--ink2);font-weight:600}
+.aviso-ent{color:var(--warn-tx)}
+
+@media (max-width:760px){
+  body{padding:14px 14px 48px}
+  header.cab h1{font-size:22px}
+  h2{font-size:18px;margin-top:32px}
+  .diagrama{display:none} .vertical{display:block}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{details>summary::before{display:none} body{max-width:none}}
 </style><style>.tscroll{overflow-x:auto}</style></head><body>
-<header>
-  <h1>Qué llega <span>de Ingeniería</span></h1>
-  <div class="upd">Actualizado 02/12/2026 14:03
-   · se actualiza sola cada 10 min</div>
+<header class="cab">
+  <h1>Qué llega de Ingeniería</h1>
+  <div class="upd">Actualizado el 02/12/2026 a las 14:15. Se actualiza
+  sola cada 10 minutos.</div>
 </header>
 
-<div class="como">
-      <b>Cada equipo necesita dos cosas de Ingeniería antes de fabricarse:</b>
-      la <b>lista de material</b> —para que Compras la pueda pedir— y los
-      <b>planos</b> —para que planta lo pueda armar. Las dos primeras tablas dicen
-      cuándo llega cada una, proceso por proceso.
-    </div>
-<div class="aviso"><b>Hay 5 documentos que van tarde</b> (TM1590, TM1591, TM1592, TM1602) — se esperaban antes de hoy y todavía no llegan. El detalle está abajo, en <b>Lo que va tarde</b>.</div>
+<section class="tarde" aria-labelledby="t-tarde">
+          <h2 id="t-tarde">5 documentos van tarde</h2>
+          <div class="tscroll"><table class="lista"><thead><tr><th scope="col">Equipo</th><th scope="col">Qué falta</th>
+          <th scope="col">Detiene</th><th class="num" scope="col">Lleva</th>
+          <th scope="col">Quién lo trae</th>
+          </tr></thead><tbody><tr>
+              <td><b>TM1602</b></td>
+              <td>BOM Materiales enviados por separado <small class="mut">(<span class="bom">lista</span>)</small></td>
+              <td>Embalaje</td>
+              <td class="num rojo">1 día</td>
+              <td>Ivan</td>
+              
+            </tr><tr>
+              <td><b>TM1602</b></td>
+              <td>BOM Componentes Principales <small class="mut">(<span class="bom">lista</span>)</small></td>
+              <td>Montaje de componentes</td>
+              <td class="num rojo">1 día</td>
+              <td>Ivan</td>
+              
+            </tr><tr>
+              <td><b>TM1591</b></td>
+              <td>BOM Tornillería <small class="mut">(<span class="bom">lista</span>)</small></td>
+              <td>Montaje de componentes</td>
+              <td class="num rojo">1 día</td>
+              <td>Juan Jesus Roldan Leyva</td>
+              
+            </tr><tr>
+              <td><b>TM1590</b></td>
+              <td>BOM Tornillería <small class="mut">(<span class="bom">lista</span>)</small></td>
+              <td>Montaje de componentes</td>
+              <td class="num rojo">1 día</td>
+              <td>Juan Jesus Roldan Leyva</td>
+              
+            </tr><tr>
+              <td><b>TM1592</b></td>
+              <td>BOM Tornillería <small class="mut">(<span class="bom">lista</span>)</small></td>
+              <td>Montaje de componentes</td>
+              <td class="num rojo">1 día</td>
+              <td>Juan Jesus Roldan Leyva</td>
+              
+            </tr></tbody></table></div></section>
 
-    <div class="cards">
-      <div class="card"><div class="big rojo">5</div>
-        <div class="sub">van tarde</div></div>
-      <div class="card"><div class="big">6</div>
-        <div class="sub">llegan esta semana</div></div>
-      <div class="card"><div class="big ambar">51</div>
-        <div class="sub">listos para entrar a producción</div></div>
-    </div>
+<details class="como" data-k="como" open>
+  <summary>Cómo se lee esta página <span>Cada proceso necesita dos cosas de Ingeniería</span></summary>
+  <div class="como-cuerpo">
+<svg class="diagrama" viewBox="0 0 1060 214" role="img"
+ aria-labelledby="dg-t dg-d">
+<title id="dg-t">Cómo se juntan la lista de material y los planos</title>
+<desc id="dg-d">Ingeniería entrega la lista de material, Compras la pide y el material llega a
+planta. Por otro lado Ingeniería entrega los planos. Cuando están los planos y llegó el material,
+el proceso puede arrancar.</desc>
+<g fill="none" stroke-width="3" stroke-linecap="round">
+  <path d="M24 46 H760 C800 46 806 107 846 107" style="stroke:var(--bom)"/>
+  <path d="M24 168 H760 C800 168 806 107 846 107" style="stroke:var(--plano)"/>
+</g>
+<g stroke-width="3">
+  <circle cx="30" cy="46" r="8" style="fill:var(--bg);stroke:var(--bom)"/>
+  <circle cx="300" cy="46" r="8" style="fill:var(--bg);stroke:var(--bom)"/>
+  <circle cx="570" cy="46" r="8" style="fill:var(--bg);stroke:var(--bom)"/>
+  <circle cx="30" cy="168" r="8" style="fill:var(--bg);stroke:var(--plano)"/>
+  <circle cx="852" cy="107" r="11" style="fill:var(--ok);stroke:var(--bg)"/>
+</g>
+<text x="18" y="22" style="fill:var(--bom);font-weight:650">Material</text>
+<text x="18" y="146" style="fill:var(--plano);font-weight:650">Planos</text>
+<text x="18" y="76">Ingeniería entrega</text><text x="18" y="94">la lista de material</text>
+<text x="288" y="76">Compras la pide</text>
+<text x="558" y="76">El material llega a planta</text>
+<text x="435" y="32" class="tenue" text-anchor="middle">aquí corre el tiempo del proveedor</text>
+<text x="18" y="198">Ingeniería entrega los planos</text>
+<text x="874" y="103" class="fin">El proceso</text><text x="874" y="122" class="fin">puede arrancar</text>
+</svg>
+<div class="vertical">
+  <p class="flujo-t bom" style="font-weight:650"><i class="bom"></i>Material</p>
+  <ol><li>Ingeniería entrega la lista de material</li><li>Compras la pide</li>
+  <li>El material llega a planta</li></ol>
+  <p class="flujo-t plano" style="font-weight:650;margin-top:8px"><i class="plano"></i>Planos</p>
+  <ol class="plano"><li>Ingeniería entrega los planos</li></ol>
+  <p class="junta">Con las dos cosas, el proceso puede arrancar.</p>
+</div>
+<dl class="defs">
+  <div><dt><span class="s s-ya" style="display:inline-block;padding:1px 8px">Ya</span>
+  en Planeación de materiales</dt>
+  <dd>La lista ya está entregada: Compras ya puede pedir ese material. No quiere decir que el
+  material ya llegó.</dd></div>
+  <div><dt><span class="s s-ya" style="display:inline-block;padding:1px 8px">Listo</span>
+  en Planeación de producción</dt>
+  <dd>Ingeniería ya entregó la lista y los planos de ese proceso. Puede arrancar en cuanto
+  llegue el material.</dd></div>
+  <div><dt><span class="s s-fecha" style="display:inline-block;padding:1px 8px">4 dic</span>
+  una fecha</dt>
+  <dd>El día en que Ingeniería lo entrega. En ámbar, faltan tres días o menos; en rojo, ya
+  debió llegar y no ha llegado.</dd></div>
+</dl>
+</div>
+</details>
 
-<h2>Planeación de materiales <em>cuándo se puede pedir el material de cada proceso</em></h2>
-<div class="tscroll"><table class="hm"><tr><th class="izq">Equipo</th><th>Chasis</th><th>Soldadura</th><th>Tablero</th><th>Montaje</th><th>Tubería</th><th>Interconex.</th><th>Embalaje</th></tr><tr><td class="nm">TM1582<small>Unidad condensadora · BCUCR20FS.2/MFB2DL.M</small></td><td class="cel c-verde">Ya</td><td class="cel c-gris">—</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td></tr><tr><td class="nm">TM1588<small>Unidad condensadora · BCUCR15FS.2/MFB4XL.M</small></td><td class="cel c-gris">—</td><td class="cel c-gris">—</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td></tr><tr><td class="nm">TM1590<small>Unidad condensadora · WCZ-020C-M6C</small></td><td class="cel c-verde">Ya</td><td class="cel c-gris">—</td><td class="cel c-verde">Ya</td><td class="cel c-ambar">2 dic</td><td class="cel c-ambar">4 dic</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td></tr><tr><td class="nm">TM1591<small>Unidad condensadora · WCZ-030C-L6C</small></td><td class="cel c-verde">Ya</td><td class="cel c-gris">—</td><td class="cel c-verde">Ya</td><td class="cel c-ambar">2 dic</td><td class="cel c-ambar">4 dic</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td></tr><tr><td class="nm">TM1592<small>Unidad condensadora · WCZ-030C-M6C</small></td><td class="cel c-verde">Ya</td><td class="cel c-gris">—</td><td class="cel c-verde">Ya</td><td class="cel c-ambar">2 dic</td><td class="cel c-ambar">4 dic</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td></tr><tr><td class="nm">TM1602<small>Condensador remoto · RC-ACV710-72-H6</small></td><td class="cel c-ambar">3 dic</td><td class="cel c-gris">—</td><td class="cel c-gris">—</td><td class="cel c-ambar">4 dic</td><td class="cel c-gris">—</td><td class="cel c-gris">—</td><td class="cel c-ambar">2 dic</td></tr><tr><td class="nm">TM1494<small>Rack de compresores · PRS-300-ML6C</small></td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td></tr><tr><td class="nm">TM1579<small>Unidad condensadora · UCAC-600B-H6D</small></td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td></tr><tr><td class="nm">TM1581<small>Unidad condensadora · BCUCR68FD.2/LFB4DL.M</small></td><td class="cel c-verde">Ya</td><td class="cel c-gris">—</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td></tr><tr><td class="nm">TM1603<small>Rack de compresores · MER-PRS-233-ML6D</small></td><td class="cel c-azul">14 dic</td><td class="cel c-azul">15 dic</td><td class="cel c-azul">15 dic</td><td class="cel c-azul">15 dic</td><td class="cel c-azul">17 dic</td><td class="cel c-azul">15 dic</td><td class="cel c-azul">7 dic</td></tr></table></div>
-<div class="leyenda"><span class="cel c-verde">Ya</span> la lista ya está: se puede pedir<span class="cel c-azul">15 sep</span> el día que Ingeniería entrega la lista<span class="cel c-rojo">2 sep</span> ya debió llegar y no ha llegado<span class="cel c-planta">En planta</span> Planeación ya lo metió<span class="cel c-gris">—</span> ese equipo no lleva ese proceso</div>
-<div class="nota">Las fechas no van en orden de fabricación y no tienen por qué:
-el material de <b>embalaje</b> se pide de los primeros porque es de compra larga,
-aunque se use al final.</div>
+<section aria-labelledby="t-mat">
+<h2 id="t-mat" class="flujo-t"><i class="bom"></i>Planeación de materiales</h2>
+<p class="bajada">Cuándo puede Compras <span class="bom">pedir el material</span> de cada
+proceso. Las fechas no van en orden de fabricación: el material de embalaje se pide de los
+primeros porque es de compra larga, aunque se use al final.</p>
+<div class="tscroll"><table class="mx"><thead><tr><th scope="col">Equipo</th><th class="pr" scope="col"><span class="n">01</span>Chasis<small>lámina, importado o estructura</small></th><th class="pr" scope="col"><span class="n">02</span>Tubería de acero y tanques<small>inox de descarga, tanques, coples, acero negro</small><span class="origen prov">con proveedor</span></th><th class="pr" scope="col"><span class="n">03</span>Tablero eléctrico</th><th class="pr" scope="col"><span class="n">04</span>Montaje de componentes</th><th class="pr" scope="col"><span class="n">05</span>Tubería de cobre<small>cobre y armaflex</small><span class="origen">en planta</span></th><th class="pr" scope="col"><span class="n">08</span>Interconexión eléctrica</th><th class="pr" scope="col"><span class="n">10</span>Embalaje</th><th class="pr total" scope="col">Toda la lista<small>el día que se puede pedir todo</small></th><th class="num" scope="col">Prometido<br>al cliente</th></tr></thead><tbody><tr><td class="eq"><b>TM1582</b><small>Unidad condensadora</small><small>BCUCR20FS.2/MFB2DL.M</small></td><td class="c"><span class="s s-ya">Ya<span class="ctipo">Estructura</span></span></td><td class="c"><span class="s s-na" title="Este equipo no lleva lista para este proceso">—</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c total"><span class="s s-ya">Ya</span></td><td class="num cli" title="">9 ene</td></tr><tr><td class="eq"><b>TM1588</b><small>Unidad condensadora</small><small>BCUCR15FS.2/MFB4XL.M</small></td><td class="c"><span class="s s-na" title="Este equipo no lleva lista para este proceso">—</span></td><td class="c"><span class="s s-na" title="Este equipo no lleva lista para este proceso">—</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c total"><span class="s s-ya">Ya</span></td><td class="num cli" title="">31 dic</td></tr><tr><td class="eq"><b>TM1590</b><small>Unidad condensadora</small><small>WCZ-020C-M6C</small></td><td class="c"><span class="s s-ya">Ya<span class="ctipo">Lámina</span></span></td><td class="c"><span class="s s-na" title="Este equipo no lleva lista para este proceso">—</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-riesgo">2 dic</span></td><td class="c"><span class="s s-riesgo">4 dic</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c total"><span class="s s-riesgo">4 dic</span></td><td class="num cli" title="">29 dic</td></tr><tr><td class="eq"><b>TM1591</b><small>Unidad condensadora</small><small>WCZ-030C-L6C</small></td><td class="c"><span class="s s-ya">Ya<span class="ctipo">Lámina</span></span></td><td class="c"><span class="s s-na" title="Este equipo no lleva lista para este proceso">—</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-riesgo">2 dic</span></td><td class="c"><span class="s s-riesgo">4 dic</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c total"><span class="s s-riesgo">4 dic</span></td><td class="num cli" title="">29 dic</td></tr><tr><td class="eq"><b>TM1592</b><small>Unidad condensadora</small><small>WCZ-030C-M6C</small></td><td class="c"><span class="s s-ya">Ya<span class="ctipo">Lámina</span></span></td><td class="c"><span class="s s-na" title="Este equipo no lleva lista para este proceso">—</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-riesgo">2 dic</span></td><td class="c"><span class="s s-riesgo">4 dic</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c total"><span class="s s-riesgo">4 dic</span></td><td class="num cli" title="">29 dic</td></tr><tr><td class="eq"><b>TM1602</b><small>Condensador remoto</small><small>RC-ACV710-72-H6</small></td><td class="c"><span class="s s-riesgo">3 dic<span class="ctipo">Lám. o estr.</span></span></td><td class="c"><span class="s s-na" title="Este equipo no lleva lista para este proceso">—</span></td><td class="c"><span class="s s-na" title="Este equipo no lleva lista para este proceso">—</span></td><td class="c"><span class="s s-riesgo">4 dic</span></td><td class="c"><span class="s s-na" title="Este equipo no lleva lista para este proceso">—</span></td><td class="c"><span class="s s-na" title="Este equipo no lleva lista para este proceso">—</span></td><td class="c"><span class="s s-riesgo">2 dic</span></td><td class="c total"><span class="s s-riesgo">4 dic</span></td><td class="num cli" title="">6 mar</td></tr><tr><td class="eq"><b>TM1494</b><small>Rack de compresores</small><small>PRS-300-ML6C</small></td><td class="c"><span class="s s-ya">Ya<span class="ctipo">Estructura</span></span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c total"><span class="s s-ya">Ya</span></td><td class="num cli" title="">28 dic</td></tr><tr><td class="eq"><b>TM1579</b><small>Unidad condensadora</small><small>UCAC-600B-H6D</small></td><td class="c"><span class="s s-ya">Ya<span class="ctipo">Lámina</span></span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c total"><span class="s s-ya">Ya</span></td><td class="num cli" title="">15 ene</td></tr><tr><td class="eq"><b>TM1581</b><small>Unidad condensadora</small><small>BCUCR68FD.2/LFB4DL.M</small><small class="extra">Falta además: Diseño 3D</small></td><td class="c"><span class="s s-ya">Ya<span class="ctipo">Estructura</span></span></td><td class="c"><span class="s s-na" title="Este equipo no lleva lista para este proceso">—</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c"><span class="s s-ya">Ya</span></td><td class="c total"><span class="s s-ya">Ya</span></td><td class="num cli" title="">9 ene</td></tr><tr><td class="eq"><b>TM1603</b><small>Rack de compresores</small><small>MER-PRS-233-ML6D</small></td><td class="c"><span class="s s-fecha">14 dic<span class="ctipo">Estructura</span></span></td><td class="c"><span class="s s-fecha">15 dic</span></td><td class="c"><span class="s s-fecha">15 dic</span></td><td class="c"><span class="s s-fecha">15 dic</span></td><td class="c"><span class="s s-fecha">17 dic</span></td><td class="c"><span class="s s-fecha">15 dic</span></td><td class="c"><span class="s s-fecha">7 dic</span></td><td class="c total"><span class="s s-fecha">17 dic</span></td><td class="num cli" title="">6 mar</td></tr></tbody></table></div>
+<div class="clave" aria-label="Qué quiere decir cada celda"><span><b class="s s-ya">Ya</b>ya entregado</span><span><b class="s s-fecha">10 dic</b>el día que Ingeniería lo entrega</span><span><b class="s s-riesgo">4 dic</b>en tres días o menos</span><span><b class="s s-tarde">1 dic</b>ya debió llegar y no ha llegado</span><span><b class="s s-planta">En planta</b>Planeación ya lo ingresó</span><span><b class="s s-na">—</b>ese equipo no lleva ese proceso</span></div>
+</section>
 
-<h2>Planeación de producción <em>cuándo se puede meter a fabricar cada proceso</em></h2>
-<div class="tscroll"><table class="hm"><tr><th class="izq">Equipo</th><th>Chasis</th><th>Soldadura</th><th>Tablero</th><th>Montaje</th><th>Housing</th><th>Interconex.</th><th>Pruebas</th></tr><tr><td class="nm">TM1582<small>Unidad condensadora · BCUCR20FS.2/MFB2DL.M</small></td><td class="cel c-verde">Ya</td><td class="cel c-gris">—</td><td class="cel c-verde">Ya</td><td class="cel c-ambar">4 dic</td><td class="cel c-gris">sin fecha</td><td class="cel c-azul">15 dic</td><td class="cel c-gris">sin fecha</td></tr><tr><td class="nm">TM1588<small>Unidad condensadora · BCUCR15FS.2/MFB4XL.M</small></td><td class="cel c-gris">—</td><td class="cel c-gris">—</td><td class="cel c-verde">Ya</td><td class="cel c-ambar">3 dic</td><td class="cel c-gris">sin fecha</td><td class="cel c-gris">—</td><td class="cel c-gris">—</td></tr><tr><td class="nm">TM1590<small>Unidad condensadora · WCZ-020C-M6C</small></td><td class="cel c-azul">7 dic</td><td class="cel c-gris">—</td><td class="cel c-verde">Ya</td><td class="cel c-azul">10 dic</td><td class="cel c-gris">—</td><td class="cel c-azul">22 dic</td><td class="cel c-gris">sin fecha</td></tr><tr><td class="nm">TM1591<small>Unidad condensadora · WCZ-030C-L6C</small></td><td class="cel c-azul">7 dic</td><td class="cel c-gris">—</td><td class="cel c-verde">Ya</td><td class="cel c-azul">10 dic</td><td class="cel c-gris">—</td><td class="cel c-azul">22 dic</td><td class="cel c-gris">sin fecha</td></tr><tr><td class="nm">TM1592<small>Unidad condensadora · WCZ-030C-M6C</small></td><td class="cel c-azul">7 dic</td><td class="cel c-gris">—</td><td class="cel c-verde">Ya</td><td class="cel c-azul">10 dic</td><td class="cel c-gris">—</td><td class="cel c-azul">22 dic</td><td class="cel c-gris">sin fecha</td></tr><tr><td class="nm">TM1602<small>Condensador remoto · RC-ACV710-72-H6</small></td><td class="cel c-azul">8 dic</td><td class="cel c-gris">—</td><td class="cel c-gris">—</td><td class="cel c-azul">9 dic</td><td class="cel c-gris">—</td><td class="cel c-gris">—</td><td class="cel c-gris">—</td></tr><tr><td class="nm">TM1494<small>Rack de compresores · PRS-300-ML6C</small></td><td class="cel c-azul">8 dic</td><td class="cel c-verde">Ya</td><td class="cel c-verde">Ya</td><td class="cel c-azul">11 dic</td><td class="cel c-gris">—</td><td class="cel c-azul">17 dic</td><td class="cel c-gris">sin fecha</td></tr><tr><td class="nm">TM1579<small>Unidad condensadora · UCAC-600B-H6D</small></td><td class="cel c-verde">Ya</td><td class="cel c-gris">—</td><td class="cel c-verde">Ya</td><td class="cel c-azul">14 dic</td><td class="cel c-gris">sin fecha</td><td class="cel c-azul">17 dic</td><td class="cel c-gris">—</td></tr><tr><td class="nm">TM1581<small>Unidad condensadora · BCUCR68FD.2/LFB4DL.M</small></td><td class="cel c-azul">16 dic</td><td class="cel c-gris">—</td><td class="cel c-verde">Ya</td><td class="cel c-azul">22 dic</td><td class="cel c-gris">sin fecha</td><td class="cel c-azul">24 dic</td><td class="cel c-gris">sin fecha</td></tr><tr><td class="nm">TM1603<small>Rack de compresores · MER-PRS-233-ML6D</small></td><td class="cel c-azul">24 dic</td><td class="cel c-azul">18 dic</td><td class="cel c-azul">10 dic</td><td class="cel c-azul">31 dic</td><td class="cel c-gris">sin fecha</td><td class="cel c-azul">4 ene</td><td class="cel c-gris">sin fecha</td></tr></table></div>
-<div class="leyenda"><span class="cel c-verde">Ya</span> los planos ya están: se puede fabricar<span class="cel c-azul">15 sep</span> el día que llegan los planos<span class="cel c-rojo">2 sep</span> ya debió llegar y no ha llegado<span class="cel c-planta">En planta</span> Planeación ya lo metió<span class="cel c-gris">—</span> ese equipo no lleva ese proceso</div>
-<div class="nota">Que los planos estén no quiere decir que el material ya esté en
-piso: eso se ve en la tabla de arriba y en Compras.</div>
+<section aria-labelledby="t-prod">
+<h2 id="t-prod" class="flujo-t"><i class="ambos"></i>Planeación de producción</h2>
+<p class="bajada">Cuándo puede <b>arrancar</b> cada proceso. Cada fecha ya cuenta las dos
+cosas: es el día en que Ingeniería termina la <span class="bom">lista</span> y los
+<span class="plano">planos</span> de ese proceso. Abajo de la fecha dice qué falta. Después
+de eso solo falta que llegue el material.</p>
+<div class="tscroll"><table class="mx"><thead><tr><th scope="col">Equipo</th><th class="pr" scope="col"><span class="n">01</span>Chasis<small>lámina, importado o estructura</small></th><th class="pr" scope="col"><span class="n">02</span>Tubería de acero y tanques<small>inox de descarga, tanques, coples, acero negro</small><span class="origen prov">con proveedor</span></th><th class="pr" scope="col"><span class="n">03</span>Tablero eléctrico</th><th class="pr" scope="col"><span class="n">04</span>Montaje de componentes</th><th class="pr" scope="col"><span class="n">05</span>Tubería de cobre<small>cobre y armaflex</small><span class="origen">en planta</span></th><th class="pr" scope="col"><span class="n">07</span>Housing</th><th class="pr" scope="col"><span class="n">08</span>Interconexión eléctrica</th><th class="pr" scope="col"><span class="n">09</span>Pruebas eléctricas</th><th class="pr" scope="col"><span class="n">10</span>Embalaje</th><th class="pr total" scope="col">Todo el equipo<small>cuando Ingeniería termina todo</small></th><th class="num" scope="col">Prometido<br>al cliente</th></tr></thead><tbody><tr><td class="eq"><b>TM1582</b><small>Unidad condensadora</small><small>BCUCR20FS.2/MFB2DL.M</small></td><td class="c"><span class="s s-ya">Listo<span class="ctipo">Estructura</span></span></td><td class="c"><span class="s s-na" title="Este equipo no lleva este proceso">—</span></td><td class="c"><span class="s s-ya">Listo</span></td><td class="c"><span class="s s-riesgo" title="Lista: ya, Planos: 4 dic">4 dic<small>falta <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-ya">Listo</span></td><td class="c"><span class="s s-sin" title="Planos: Sin fecha">Sin fecha<small>falta <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-fecha" title="Lista: ya, Planos: 15 dic">15 dic<small>falta <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-sin" title="Planos: Sin fecha">Sin fecha<small>falta <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-ya">Listo</span></td><td class="c total"><span class="s s-riesgo" title="Lista: ya, Planos: 4 dic">4 dic<small>falta <span class="plano">plano</span></small></span></td><td class="num cli" title="">9 ene</td></tr><tr><td class="eq"><b>TM1588</b><small>Unidad condensadora</small><small>BCUCR15FS.2/MFB4XL.M</small></td><td class="c"><span class="s s-na" title="Este equipo no lleva este proceso">—</span></td><td class="c"><span class="s s-na" title="Este equipo no lleva este proceso">—</span></td><td class="c"><span class="s s-ya">Listo</span></td><td class="c"><span class="s s-riesgo" title="Lista: ya, Planos: 3 dic">3 dic<small>falta <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-ya">Listo</span></td><td class="c"><span class="s s-sin" title="Planos: Sin fecha">Sin fecha<small>falta <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-ya">Listo</span></td><td class="c"><span class="s s-na" title="Este equipo no lleva este proceso">—</span></td><td class="c"><span class="s s-ya">Listo</span></td><td class="c total"><span class="s s-riesgo" title="Lista: ya, Planos: 3 dic">3 dic<small>falta <span class="plano">plano</span></small></span></td><td class="num cli" title="">31 dic</td></tr><tr><td class="eq"><b>TM1590</b><small>Unidad condensadora</small><small>WCZ-020C-M6C</small></td><td class="c"><span class="s s-fecha" title="Lista: ya, Planos: 7 dic">7 dic<small>falta <span class="plano">plano</span></small><span class="ctipo">Lámina</span></span></td><td class="c"><span class="s s-na" title="Este equipo no lleva este proceso">—</span></td><td class="c"><span class="s s-ya">Listo</span></td><td class="c"><span class="s s-riesgo" title="Lista: 2 dic, Planos: 10 dic">10 dic<small>faltan <span class="bom">lista</span> y <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-riesgo" title="Lista: 4 dic">4 dic<small>falta <span class="bom">lista</span></small></span></td><td class="c"><span class="s s-na" title="Este equipo no lleva este proceso">—</span></td><td class="c"><span class="s s-fecha" title="Lista: ya, Planos: 22 dic">22 dic<small>falta <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-sin" title="Planos: Sin fecha">Sin fecha<small>falta <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-ya">Listo</span></td><td class="c total"><span class="s s-riesgo" title="Lista: 4 dic, Planos: 10 dic">10 dic<small>faltan <span class="bom">lista</span> y <span class="plano">plano</span></small></span></td><td class="num cli" title="">29 dic</td></tr><tr><td class="eq"><b>TM1591</b><small>Unidad condensadora</small><small>WCZ-030C-L6C</small></td><td class="c"><span class="s s-fecha" title="Lista: ya, Planos: 7 dic">7 dic<small>falta <span class="plano">plano</span></small><span class="ctipo">Lámina</span></span></td><td class="c"><span class="s s-na" title="Este equipo no lleva este proceso">—</span></td><td class="c"><span class="s s-ya">Listo</span></td><td class="c"><span class="s s-riesgo" title="Lista: 2 dic, Planos: 10 dic">10 dic<small>faltan <span class="bom">lista</span> y <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-riesgo" title="Lista: 4 dic">4 dic<small>falta <span class="bom">lista</span></small></span></td><td class="c"><span class="s s-na" title="Este equipo no lleva este proceso">—</span></td><td class="c"><span class="s s-fecha" title="Lista: ya, Planos: 22 dic">22 dic<small>falta <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-sin" title="Planos: Sin fecha">Sin fecha<small>falta <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-ya">Listo</span></td><td class="c total"><span class="s s-riesgo" title="Lista: 4 dic, Planos: 10 dic">10 dic<small>faltan <span class="bom">lista</span> y <span class="plano">plano</span></small></span></td><td class="num cli" title="">29 dic</td></tr><tr><td class="eq"><b>TM1592</b><small>Unidad condensadora</small><small>WCZ-030C-M6C</small></td><td class="c"><span class="s s-fecha" title="Lista: ya, Planos: 7 dic">7 dic<small>falta <span class="plano">plano</span></small><span class="ctipo">Lámina</span></span></td><td class="c"><span class="s s-na" title="Este equipo no lleva este proceso">—</span></td><td class="c"><span class="s s-ya">Listo</span></td><td class="c"><span class="s s-riesgo" title="Lista: 2 dic, Planos: 10 dic">10 dic<small>faltan <span class="bom">lista</span> y <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-riesgo" title="Lista: 4 dic">4 dic<small>falta <span class="bom">lista</span></small></span></td><td class="c"><span class="s s-na" title="Este equipo no lleva este proceso">—</span></td><td class="c"><span class="s s-fecha" title="Lista: ya, Planos: 22 dic">22 dic<small>falta <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-sin" title="Planos: Sin fecha">Sin fecha<small>falta <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-ya">Listo</span></td><td class="c total"><span class="s s-riesgo" title="Lista: 4 dic, Planos: 10 dic">10 dic<small>faltan <span class="bom">lista</span> y <span class="plano">plano</span></small></span></td><td class="num cli" title="">29 dic</td></tr><tr><td class="eq"><b>TM1602</b><small>Condensador remoto</small><small>RC-ACV710-72-H6</small></td><td class="c"><span class="s s-riesgo" title="Lista: 3 dic, Planos: 8 dic">8 dic<small>faltan <span class="bom">lista</span> y <span class="plano">plano</span></small><span class="ctipo">Lám. o estr.</span></span></td><td class="c"><span class="s s-na" title="Este equipo no lleva este proceso">—</span></td><td class="c"><span class="s s-na" title="Este equipo no lleva este proceso">—</span></td><td class="c"><span class="s s-riesgo" title="Lista: 4 dic, Planos: 9 dic">9 dic<small>faltan <span class="bom">lista</span> y <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-na" title="Este equipo no lleva este proceso">—</span></td><td class="c"><span class="s s-na" title="Este equipo no lleva este proceso">—</span></td><td class="c"><span class="s s-na" title="Este equipo no lleva este proceso">—</span></td><td class="c"><span class="s s-na" title="Este equipo no lleva este proceso">—</span></td><td class="c"><span class="s s-riesgo" title="Lista: 2 dic">2 dic<small>falta <span class="bom">lista</span></small></span></td><td class="c total"><span class="s s-riesgo" title="Lista: 4 dic, Planos: 9 dic">9 dic<small>faltan <span class="bom">lista</span> y <span class="plano">plano</span></small></span></td><td class="num cli" title="">6 mar</td></tr><tr><td class="eq"><b>TM1494</b><small>Rack de compresores</small><small>PRS-300-ML6C</small></td><td class="c"><span class="s s-fecha" title="Lista: ya, Planos: 8 dic">8 dic<small>falta <span class="plano">plano</span></small><span class="ctipo">Estructura</span></span></td><td class="c"><span class="s s-ya">Listo</span></td><td class="c"><span class="s s-ya">Listo</span></td><td class="c"><span class="s s-fecha" title="Lista: ya, Planos: 11 dic">11 dic<small>falta <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-ya">Listo</span></td><td class="c"><span class="s s-na" title="Este equipo no lleva este proceso">—</span></td><td class="c"><span class="s s-fecha" title="Lista: ya, Planos: 17 dic">17 dic<small>falta <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-sin" title="Planos: Sin fecha">Sin fecha<small>falta <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-ya">Listo</span></td><td class="c total"><span class="s s-fecha" title="Lista: ya, Planos: 11 dic">11 dic<small>falta <span class="plano">plano</span></small></span></td><td class="num cli" title="">28 dic</td></tr><tr><td class="eq"><b>TM1579</b><small>Unidad condensadora</small><small>UCAC-600B-H6D</small></td><td class="c"><span class="s s-ya">Listo<span class="ctipo">Lámina</span></span></td><td class="c"><span class="s s-ya">Listo</span></td><td class="c"><span class="s s-ya">Listo</span></td><td class="c"><span class="s s-fecha" title="Lista: ya, Planos: 14 dic">14 dic<small>falta <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-ya">Listo</span></td><td class="c"><span class="s s-sin" title="Planos: Sin fecha">Sin fecha<small>falta <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-fecha" title="Lista: ya, Planos: 17 dic">17 dic<small>falta <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-na" title="Este equipo no lleva este proceso">—</span></td><td class="c"><span class="s s-ya">Listo</span></td><td class="c total"><span class="s s-fecha" title="Lista: ya, Planos: 14 dic">14 dic<small>falta <span class="plano">plano</span></small></span></td><td class="num cli" title="">15 ene</td></tr><tr><td class="eq"><b>TM1581</b><small>Unidad condensadora</small><small>BCUCR68FD.2/LFB4DL.M</small><small class="extra">Falta además: Diseño 3D</small></td><td class="c"><span class="s s-fecha" title="Lista: ya, Planos: 16 dic">16 dic<small>falta <span class="plano">plano</span></small><span class="ctipo">Estructura</span></span></td><td class="c"><span class="s s-na" title="Este equipo no lleva este proceso">—</span></td><td class="c"><span class="s s-ya">Listo</span></td><td class="c"><span class="s s-fecha" title="Lista: ya, Planos: 22 dic">22 dic<small>falta <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-ya">Listo</span></td><td class="c"><span class="s s-sin" title="Planos: Sin fecha">Sin fecha<small>falta <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-fecha" title="Lista: ya, Planos: 24 dic">24 dic<small>falta <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-sin" title="Planos: Sin fecha">Sin fecha<small>falta <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-ya">Listo</span></td><td class="c total"><span class="s s-fecha" title="Lista: ya, Planos: 22 dic">22 dic<small>falta <span class="plano">plano</span></small></span></td><td class="num cli" title="">9 ene</td></tr><tr><td class="eq"><b>TM1603</b><small>Rack de compresores</small><small>MER-PRS-233-ML6D</small></td><td class="c"><span class="s s-fecha" title="Lista: 14 dic, Planos: 24 dic">24 dic<small>faltan <span class="bom">lista</span> y <span class="plano">plano</span></small><span class="ctipo">Estructura</span></span></td><td class="c"><span class="s s-fecha" title="Lista: 15 dic, Planos: 18 dic">18 dic<small>faltan <span class="bom">lista</span> y <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-fecha" title="Lista: 15 dic, Planos: 10 dic">15 dic<small>faltan <span class="bom">lista</span> y <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-fecha" title="Lista: 15 dic, Planos: 31 dic">31 dic<small>faltan <span class="bom">lista</span> y <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-fecha" title="Lista: 17 dic">17 dic<small>falta <span class="bom">lista</span></small></span></td><td class="c"><span class="s s-sin" title="Planos: Sin fecha">Sin fecha<small>falta <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-fecha" title="Lista: 15 dic, Planos: 4 ene">4 ene<small>faltan <span class="bom">lista</span> y <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-sin" title="Planos: Sin fecha">Sin fecha<small>falta <span class="plano">plano</span></small></span></td><td class="c"><span class="s s-fecha" title="Lista: 7 dic">7 dic<small>falta <span class="bom">lista</span></small></span></td><td class="c total"><span class="s s-fecha" title="Lista: 17 dic, Planos: 31 dic">31 dic<small>faltan <span class="bom">lista</span> y <span class="plano">plano</span></small></span></td><td class="num cli" title="">6 mar</td></tr></tbody></table></div>
+<div class="clave" aria-label="Qué quiere decir cada celda"><span><b class="s s-ya">Listo</b>ya entregado</span><span><b class="s s-fecha">10 dic</b>el día que Ingeniería lo entrega</span><span><b class="s s-riesgo">4 dic</b>en tres días o menos</span><span><b class="s s-tarde">Va tarde</b>ya debió llegar y no ha llegado</span><span><b class="s s-planta">En planta</b>Planeación ya lo ingresó</span><span><b class="s s-na">—</b>ese equipo no lleva ese proceso</span></div>
 
+<section class="chasis" aria-labelledby="t-chasis"><h3 id="t-chasis">Estructura o chasis: cambia lo que hay que preparar</h3><p>Debajo de la fecha de <b>Chasis</b> dice cuál lleva el equipo. Una estructura se suelda; un chasis de lámina o importado llega de un proveedor y luego se arma, así que hay pasos antes de que planta lo pueda ingresar.</p><div class="tipos"><div class="tipo"><b>Estructura de acero</b><p class="fam">BCUC R, UCACT, UCACDS, máquinas de hielo, ELAC, ELACT, racks, MAF e IA</p><ol class="cadena"><li>Se consigue el material</li><li>Se suelda en planta o con proveedor</li></ol></div><div class="tipo"><b>Chasis de lámina</b><p class="fam">UCAC y WCZ</p><ol class="cadena"><li>El proveedor fabrica la lámina</li><li>Llega a planta</li><li>Armado de chasis</li></ol><p class=ojo>Antes de poder ingresarlo hay que esperar al proveedor.</p></div><div class="tipo"><b>Chasis importado en piezas</b><p class="fam">UCACP</p><ol class="cadena"><li>Se compra al proveedor en China</li><li>Llegan las piezas</li><li>Armado de chasis</li></ol><p class=ojo>Antes de poder ingresarlo hay que esperar a que lleguen las piezas.</p></div><div class="tipo"><b>Lámina o estructura, según el cliente</b><p class="fam">RC (condensador remoto)</p><p class=ojo>Confirmar con Ingeniería cuál lleva cada equipo.</p></div><div class="tipo"><b>No lleva chasis</b><p class="fam">UCACH, BCUC Z y FIM de 3 ton o menos</p></div></div></section>
+</section>
 
-<h2>Listos para entrar a producción <em>Ingeniería ya entregó todo; falta meterlos</em></h2>
-<div class="tscroll"><table><tr>
-          <th>Equipo</th><th class="num">Ingeniería terminó</th>
-          <th>Ya en planta</th><th>Pendiente aparte</th>
-          <th class="num">Prometido al cliente</th>
-        </tr><tr>
-              <td class="nm">TM1148<small>Rack de compresores · PTS-411-L6D</small></td>
-              <td class="mut num">22 may</td>
+<section aria-labelledby="t-sem">
+<h2 id="t-sem">Qué llega cada semana</h2>
+<p class="bajada">Las fechas en que Ingeniería entrega la
+<span class="bom">lista de material</span> o los <span class="plano">planos</span> completos
+de cada equipo.</p>
+<div class="semanas"><div class="sem hoy"><h3>Esta semana</h3><p class="rango">30 nov al 5 dic</p><ul><li class="ambar"><span><b>TM1588</b> <span class="plano">Planos</span></span><span class="d">3 dic</span></li><li class="ambar"><span><b>TM1602</b> <span class="bom">Lista de material</span></span><span class="d">4 dic</span></li><li class="ambar"><span><b>TM1591</b> <span class="bom">Lista de material</span></span><span class="d">4 dic</span></li><li class="ambar"><span><b>TM1590</b> <span class="bom">Lista de material</span></span><span class="d">4 dic</span></li><li class="ambar"><span><b>TM1592</b> <span class="bom">Lista de material</span></span><span class="d">4 dic</span></li><li class="ambar"><span><b>TM1582</b> <span class="plano">Planos</span></span><span class="d">4 dic</span></li></ul></div><div class="sem"><h3>La próxima</h3><p class="rango">7 dic al 12 dic</p><ul><li class=""><span><b>TM1602</b> <span class="plano">Planos</span></span><span class="d">9 dic</span></li><li class=""><span><b>TM1591</b> <span class="plano">Planos</span></span><span class="d">10 dic</span></li><li class=""><span><b>TM1590</b> <span class="plano">Planos</span></span><span class="d">10 dic</span></li><li class=""><span><b>TM1592</b> <span class="plano">Planos</span></span><span class="d">10 dic</span></li><li class=""><span><b>TM1494</b> <span class="plano">Planos</span></span><span class="d">11 dic</span></li></ul></div><div class="sem"><h3>Sem. 14 dic</h3><p class="rango">14 dic al 19 dic</p><ul><li class=""><span><b>TM1579</b> <span class="plano">Planos</span></span><span class="d">14 dic</span></li><li class=""><span><b>TM1603</b> <span class="bom">Lista de material</span></span><span class="d">17 dic</span></li></ul></div><div class="sem"><h3>Sem. 21 dic</h3><p class="rango">21 dic al 26 dic</p><ul><li class=""><span><b>TM1581</b> <span class="plano">Planos</span></span><span class="d">22 dic</span></li></ul></div><div class="sem"><h3>Sem. 28 dic</h3><p class="rango">28 dic al 2 ene</p><ul><li class=""><span><b>TM1603</b> <span class="plano">Planos</span></span><span class="d">31 dic</span></li></ul></div></div>
+</section>
+
+<section aria-labelledby="t-rec">
+<h2 id="t-rec">Equipos que acaban de entrar</h2>
+<div class="tscroll"><table class="lista"><thead><tr><th scope="col">Equipo</th><th class="num" scope="col">Entró</th><th class="num" scope="col">Prometido al cliente</th></tr></thead><tbody><tr><td class="eq"><b>4 × Unidad condensadora</b><small>T7072, T7073, T7074, T7075</small></td><td class="num mut">23 sep</td><td class="num mut">30 sep</td></tr><tr><td class="eq"><b>T7076</b><small>Unidad condensadora</small><small>FBO-MBZX0100M6C</small></td><td class="num mut">24 sep</td><td class="num mut">1 oct</td></tr><tr><td class="eq"><b>T7078</b><small>Unidad condensadora</small><small>FBO-MBZXH151M6C</small></td><td class="num mut">28 sep</td><td class="num mut">5 oct</td></tr><tr><td class="eq"><b>TM1517</b><small>Unidad condensadora</small><small>HUCZ-0600-M6D</small></td><td class="num mut">27 oct</td><td class="num mut">3 nov</td></tr><tr><td class="eq"><b>Nuevo proyecto</b><small></small><small></small></td><td class="num mut">23 nov</td><td class="num mut">-</td></tr></tbody></table></div><p class="nota">Ingeniería apenas los recibió y todavía no les pone fechas. En cuanto las tengan aparecen en las tablas de arriba.</p>
+</section>
+
+<details class="plegado" data-k="listos">
+  <summary>51 equipos ya tienen todo de Ingeniería<span>y no aparecen como ingresados a planta</span></summary>
+  <div class="tscroll"><table class="lista"><thead><tr><th scope="col">Equipo</th>
+          <th class="num" scope="col">Ingeniería terminó</th><th scope="col">Ya en planta</th>
+          <th scope="col">Pendiente aparte</th><th class="num" scope="col">Prometido al cliente</th>
+          </tr></thead><tbody><tr><td class="eq"><b>TM1148</b><small>Rack de compresores</small><small>PTS-411-L6D</small></td>
+              <td class="num mut">22 may</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">21 jul</td>
-            </tr><tr>
-              <td class="nm">T7061<small>Unidad condensadora · FBO-BUCBR0901H6D</small></td>
-              <td class="mut num">10 sep</td>
+            </tr><tr><td class="eq"><b>T7061</b><small>Unidad condensadora</small><small>FBO-BUCBR0901H6D</small></td>
+              <td class="num mut">10 sep</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">3 sep</td>
-            </tr><tr>
-              <td class="nm">TM1370<small>Unidad condensadora · BCUCR40VD.2/MVF3FL.M</small></td>
-              <td class="mut num">12 sep</td>
+            </tr><tr><td class="eq"><b>TM1370</b><small>Unidad condensadora</small><small>BCUCR40VD.2/MVF3FL.M</small></td>
+              <td class="num mut">12 sep</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">27 oct</td>
-            </tr><tr>
-              <td class="nm">TM1371<small>Unidad condensadora · BCUCR30VD.2/LVB2CL.M</small></td>
-              <td class="mut num">12 sep</td>
+            </tr><tr><td class="eq"><b>TM1371</b><small>Unidad condensadora</small><small>BCUCR30VD.2/LVB2CL.M</small></td>
+              <td class="num mut">12 sep</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">27 oct</td>
-            </tr><tr>
-              <td class="nm">TM1424<small>Generador de hielo · FIM-1000-SAC-SC</small></td>
-              <td class="mut num">8 oct</td>
+            </tr><tr><td class="eq"><b>TM1424</b><small>Generador de hielo</small><small>FIM-1000-SAC-SC</small></td>
+              <td class="num mut">8 oct</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">14 oct</td>
-            </tr><tr>
-              <td class="nm">TM1442<small>Unidad condensadora · BCUCR34FS.2/LFB2CL.M</small></td>
-              <td class="mut num">8 oct</td>
+            </tr><tr><td class="eq"><b>TM1442</b><small>Unidad condensadora</small><small>BCUCR34FS.2/LFB2CL.M</small></td>
+              <td class="num mut">8 oct</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">13 nov</td>
-            </tr><tr>
-              <td class="nm">TM1443<small>Unidad condensadora · BCUCR18FS.2/LFB64DL.M</small></td>
-              <td class="mut num">8 oct</td>
+            </tr><tr><td class="eq"><b>TM1443</b><small>Unidad condensadora</small><small>BCUCR18FS.2/LFB64DL.M</small></td>
+              <td class="num mut">8 oct</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">13 nov</td>
-            </tr><tr>
-              <td class="nm">TM1460<small>Unidad condensadora · BCUCR34FS.2/LFB2CL.M</small></td>
-              <td class="mut num">12 oct</td>
+            </tr><tr><td class="eq"><b>TM1460</b><small>Unidad condensadora</small><small>BCUCR34FS.2/LFB2CL.M</small></td>
+              <td class="num mut">12 oct</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num mut">11 dic</td>
-            </tr><tr>
-              <td class="nm">TM1503<small>Unidad condensadora · BCUCZ1200VD.1/MLB0U.M</small></td>
-              <td class="mut num">30 oct</td>
+            </tr><tr><td class="eq"><b>TM1503</b><small>Unidad condensadora</small><small>BCUCZ1200VD.1/MLB0U.M</small></td>
+              <td class="num mut">30 oct</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num mut">7 ene</td>
-            </tr><tr>
-              <td class="nm">TM1481<small>Unidad condensadora · WCZ-030C-L6C</small></td>
-              <td class="mut num">2 nov</td>
+            </tr><tr><td class="eq"><b>TM1481</b><small>Unidad condensadora</small><small>WCZ-030C-L6C</small></td>
+              <td class="num mut">2 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">10 oct</td>
-            </tr><tr>
-              <td class="nm">TM1500<small>Unidad condensadora · BCUCZ1300FS.1/MLB0L.M</small></td>
-              <td class="mut num">2 nov</td>
+            </tr><tr><td class="eq"><b>TM1500</b><small>Unidad condensadora</small><small>BCUCZ1300FS.1/MLB0L.M</small></td>
+              <td class="num mut">2 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">23 nov</td>
-            </tr><tr>
-              <td class="nm">TM1482<small>Unidad condensadora · WCZ-025C-L6C</small></td>
-              <td class="mut num">3 nov</td>
+            </tr><tr><td class="eq"><b>TM1482</b><small>Unidad condensadora</small><small>WCZ-025C-L6C</small></td>
+              <td class="num mut">3 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">10 oct</td>
-            </tr><tr>
-              <td class="nm">TM1483<small>Unidad condensadora · WCZ-020C-M6C</small></td>
-              <td class="mut num">3 nov</td>
+            </tr><tr><td class="eq"><b>TM1483</b><small>Unidad condensadora</small><small>WCZ-020C-M6C</small></td>
+              <td class="num mut">3 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">10 oct</td>
-            </tr><tr>
-              <td class="nm">TM1512<small>Condensador remoto · RC-ACV710-72-H6</small></td>
-              <td class="mut num">3 nov</td>
+            </tr><tr><td class="eq"><b>TM1512</b><small>Condensador remoto</small><small>RC-ACV710-72-H6</small></td>
+              <td class="num mut">3 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num mut">5 dic</td>
-            </tr><tr>
-              <td class="nm">TM1495<small>Condensador remoto · RC-ACV630-72-G6E</small></td>
-              <td class="mut num">4 nov</td>
+            </tr><tr><td class="eq"><b>TM1495</b><small>Condensador remoto</small><small>RC-ACV630-72-G6E</small></td>
+              <td class="num mut">4 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num mut">28 dic</td>
-            </tr><tr>
-              <td class="nm">TM1523<small>Unidad condensadora · BCUCZ0300FS.1/MFB0U.M</small></td>
-              <td class="mut num">4 nov</td>
+            </tr><tr><td class="eq"><b>TM1523</b><small>Unidad condensadora</small><small>BCUCZ0300FS.1/MFB0U.M</small></td>
+              <td class="num mut">4 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">21 nov</td>
-            </tr><tr>
-              <td class="nm">TM1524<small>Unidad condensadora · BCUCZ0200FS.1/MLB0U.M</small></td>
-              <td class="mut num">4 nov</td>
+            </tr><tr><td class="eq"><b>TM1524</b><small>Unidad condensadora</small><small>BCUCZ0200FS.1/MLB0U.M</small></td>
+              <td class="num mut">4 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">21 nov</td>
-            </tr><tr>
-              <td class="nm">TM1525<small>Unidad condensadora · BCUCZ0300FS.1/MFB0U.M</small></td>
-              <td class="mut num">4 nov</td>
+            </tr><tr><td class="eq"><b>TM1525</b><small>Unidad condensadora</small><small>BCUCZ0300FS.1/MFB0U.M</small></td>
+              <td class="num mut">4 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">21 nov</td>
-            </tr><tr>
-              <td class="nm">TM1526<small>Unidad condensadora · BCUCZ0200FS.1/MLB0U.M</small></td>
-              <td class="mut num">4 nov</td>
+            </tr><tr><td class="eq"><b>TM1526</b><small>Unidad condensadora</small><small>BCUCZ0200FS.1/MLB0U.M</small></td>
+              <td class="num mut">4 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">21 nov</td>
-            </tr><tr>
-              <td class="nm">TM1527<small>Unidad condensadora · BCUCZ0200FS.1/MLB0U.M</small></td>
-              <td class="mut num">4 nov</td>
+            </tr><tr><td class="eq"><b>TM1527</b><small>Unidad condensadora</small><small>BCUCZ0200FS.1/MLB0U.M</small></td>
+              <td class="num mut">4 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">23 nov</td>
-            </tr><tr>
-              <td class="nm">TM1528<small>Unidad condensadora · BCUCZ0300FS.1/MFB0U.M</small></td>
-              <td class="mut num">4 nov</td>
+            </tr><tr><td class="eq"><b>TM1528</b><small>Unidad condensadora</small><small>BCUCZ0300FS.1/MFB0U.M</small></td>
+              <td class="num mut">4 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">23 nov</td>
-            </tr><tr>
-              <td class="nm">TM1529<small>Unidad condensadora · BCUCZ0300FS.1/MFB0U.M</small></td>
-              <td class="mut num">4 nov</td>
+            </tr><tr><td class="eq"><b>TM1529</b><small>Unidad condensadora</small><small>BCUCZ0300FS.1/MFB0U.M</small></td>
+              <td class="num mut">4 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">21 nov</td>
-            </tr><tr>
-              <td class="nm">TM1530<small>Unidad condensadora · BCUCZ0200FS.1/MLB0U.M</small></td>
-              <td class="mut num">4 nov</td>
+            </tr><tr><td class="eq"><b>TM1530</b><small>Unidad condensadora</small><small>BCUCZ0200FS.1/MLB0U.M</small></td>
+              <td class="num mut">4 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">21 nov</td>
-            </tr><tr>
-              <td class="nm">TM1531<small>Unidad condensadora · BCUCZ0300FS.1/MFB0U.M</small></td>
-              <td class="mut num">4 nov</td>
+            </tr><tr><td class="eq"><b>TM1531</b><small>Unidad condensadora</small><small>BCUCZ0300FS.1/MFB0U.M</small></td>
+              <td class="num mut">4 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">24 nov</td>
-            </tr><tr>
-              <td class="nm">TM1532<small>Unidad condensadora · BCUCZ0200FS.1/MLB0U.M</small></td>
-              <td class="mut num">4 nov</td>
+            </tr><tr><td class="eq"><b>TM1532</b><small>Unidad condensadora</small><small>BCUCZ0200FS.1/MLB0U.M</small></td>
+              <td class="num mut">4 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">24 nov</td>
-            </tr><tr>
-              <td class="nm">TM1533<small>Unidad condensadora · BCUCZ0350FS.1/MFB0U.M</small></td>
-              <td class="mut num">4 nov</td>
+            </tr><tr><td class="eq"><b>TM1533</b><small>Unidad condensadora</small><small>BCUCZ0350FS.1/MFB0U.M</small></td>
+              <td class="num mut">4 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">24 nov</td>
-            </tr><tr>
-              <td class="nm">TM1535<small>Unidad condensadora · BCUCZ0350FS.1/MLB0U.M</small></td>
-              <td class="mut num">4 nov</td>
+            </tr><tr><td class="eq"><b>TM1535</b><small>Unidad condensadora</small><small>BCUCZ0350FS.1/MLB0U.M</small></td>
+              <td class="num mut">4 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">6 nov</td>
-            </tr><tr>
-              <td class="nm">TM1536<small>Unidad condensadora · BCUCZ0400FS.1/MVZ0U.M</small></td>
-              <td class="mut num">4 nov</td>
+            </tr><tr><td class="eq"><b>TM1536</b><small>Unidad condensadora</small><small>BCUCZ0400FS.1/MVZ0U.M</small></td>
+              <td class="num mut">4 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num mut">28 dic</td>
-            </tr><tr>
-              <td class="nm">TM1538<small>Unidad condensadora · BCUCZ0200FS.1/MVZ0U.M</small></td>
-              <td class="mut num">4 nov</td>
+            </tr><tr><td class="eq"><b>TM1538</b><small>Unidad condensadora</small><small>BCUCZ0200FS.1/MVZ0U.M</small></td>
+              <td class="num mut">4 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num mut">28 dic</td>
-            </tr><tr>
-              <td class="nm">TM1539<small>Unidad condensadora · BCUCZ0250FS.1/MVZ0U.M</small></td>
-              <td class="mut num">4 nov</td>
+            </tr><tr><td class="eq"><b>TM1539</b><small>Unidad condensadora</small><small>BCUCZ0250FS.1/MVZ0U.M</small></td>
+              <td class="num mut">4 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num mut">28 dic</td>
-            </tr><tr>
-              <td class="nm">TM1540<small>Unidad condensadora · BCUCZ0300FS.1/MVZ0U.M</small></td>
-              <td class="mut num">4 nov</td>
+            </tr><tr><td class="eq"><b>TM1540</b><small>Unidad condensadora</small><small>BCUCZ0300FS.1/MVZ0U.M</small></td>
+              <td class="num mut">4 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num mut">28 dic</td>
-            </tr><tr>
-              <td class="nm">TM1541<small>Unidad condensadora · BCUCZ0250FS.1/MVZ0U.M</small></td>
-              <td class="mut num">4 nov</td>
+            </tr><tr><td class="eq"><b>TM1541</b><small>Unidad condensadora</small><small>BCUCZ0250FS.1/MVZ0U.M</small></td>
+              <td class="num mut">4 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">28 nov</td>
-            </tr><tr>
-              <td class="nm">TM1542<small>Unidad condensadora · BCUCZ0300FS.1/MVZ0U.M</small></td>
-              <td class="mut num">4 nov</td>
+            </tr><tr><td class="eq"><b>TM1542</b><small>Unidad condensadora</small><small>BCUCZ0300FS.1/MVZ0U.M</small></td>
+              <td class="num mut">4 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">28 nov</td>
-            </tr><tr>
-              <td class="nm">TM1543<small>Unidad condensadora · BCUCZ0400FS.1/MVZ0U.M</small></td>
-              <td class="mut num">4 nov</td>
+            </tr><tr><td class="eq"><b>TM1543</b><small>Unidad condensadora</small><small>BCUCZ0400FS.1/MVZ0U.M</small></td>
+              <td class="num mut">4 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">28 nov</td>
-            </tr><tr>
-              <td class="nm">TM1544<small>Unidad condensadora · BCUCZ0150FS.1/MVZ0U.M</small></td>
-              <td class="mut num">4 nov</td>
+            </tr><tr><td class="eq"><b>TM1544</b><small>Unidad condensadora</small><small>BCUCZ0150FS.1/MVZ0U.M</small></td>
+              <td class="num mut">4 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">28 nov</td>
-            </tr><tr>
-              <td class="nm">TM1545<small>Unidad condensadora · BCUCZ0180FS.1/MVZ0U.M</small></td>
-              <td class="mut num">4 nov</td>
+            </tr><tr><td class="eq"><b>TM1545</b><small>Unidad condensadora</small><small>BCUCZ0180FS.1/MVZ0U.M</small></td>
+              <td class="num mut">4 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">28 nov</td>
-            </tr><tr>
-              <td class="nm">TM1546<small>Unidad condensadora · BCUCZ0200FS.1/MLB0U.M</small></td>
-              <td class="mut num">4 nov</td>
+            </tr><tr><td class="eq"><b>TM1546</b><small>Unidad condensadora</small><small>BCUCZ0200FS.1/MLB0U.M</small></td>
+              <td class="num mut">4 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">28 nov</td>
-            </tr><tr>
-              <td class="nm">TM1534<small>Unidad condensadora · BCUCZ0600FS.1/MFB0U.M</small></td>
-              <td class="mut num">6 nov</td>
+            </tr><tr><td class="eq"><b>TM1534</b><small>Unidad condensadora</small><small>BCUCZ0600FS.1/MFB0U.M</small></td>
+              <td class="num mut">6 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">24 nov</td>
-            </tr><tr>
-              <td class="nm">HUCZ / HUCZO — 13 equipos<small>Unidad condensadora · T7077, T7079, T7080, TM1399 y…</small></td>
-              <td class="mut num">11 nov</td>
+            </tr><tr><td class="eq"><b>HUCZ / HUCZO — 13 equipos</b><small>Unidad condensadora</small><small>T7077, T7079, T7080, TM1399 y 9 más</small></td>
+              <td class="num mut">11 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">25 sep</td>
-            </tr><tr>
-              <td class="nm">TM1547<small>Unidad condensadora · UCAC-3000M6D</small></td>
-              <td class="mut num">13 nov</td>
+            </tr><tr><td class="eq"><b>TM1547</b><small>Unidad condensadora</small><small>UCAC-3000M6D</small></td>
+              <td class="num mut">13 nov</td>
               <td class="mut">—</td>
-              <td class="mut">Housing · 8 dic</td>
+              <td class="mut">Housing, 8 dic</td>
               <td class="num mut">5 dic</td>
-            </tr><tr>
-              <td class="nm">TM1587<small>MER-TCESPECIAL</small></td>
-              <td class="mut num">14 nov</td>
+            </tr><tr><td class="eq"><b>TM1587</b><small></small><small>MER-TCESPECIAL</small></td>
+              <td class="num mut">14 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">28 nov</td>
-            </tr><tr>
-              <td class="nm">TM1561<small>Unidad condensadora · BCUCZ1300FS.1/MLB0U.M</small></td>
-              <td class="mut num">17 nov</td>
+            </tr><tr><td class="eq"><b>TM1561</b><small>Unidad condensadora</small><small>BCUCZ1300FS.1/MLB0U.M</small></td>
+              <td class="num mut">17 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num mut">3 dic</td>
-            </tr><tr>
-              <td class="nm">GAR054<small>Carnes GM (Manifold)</small></td>
-              <td class="mut num">25 nov</td>
+            </tr><tr><td class="eq"><b>GAR054</b><small></small><small>Carnes GM (Manifold)</small></td>
+              <td class="num mut">25 nov</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num mut">-</td>
-            </tr><tr>
-              <td class="nm">TM1516<small>Unidad condensadora · UCACDS-600BD-X6D</small></td>
-              <td class="mut num">26 nov</td>
+            </tr><tr><td class="eq"><b>TM1516</b><small>Unidad condensadora</small><small>UCACDS-600BD-X6D</small></td>
+              <td class="num mut">26 nov</td>
               <td class="mut">—</td>
-              <td class="mut">Housing · sin fecha, Pruebas · sin fecha</td>
+              <td class="mut">Housing, Sin fecha; Pruebas eléctricas, Sin fecha</td>
               <td class="num mut">14 dic</td>
-            </tr><tr>
-              <td class="nm">TM1589<small>Unidad condensadora · UCAC-300B-M6D</small></td>
-              <td class="mut num">30 nov</td>
+            </tr><tr><td class="eq"><b>TM1589</b><small>Unidad condensadora</small><small>UCAC-300B-M6D</small></td>
+              <td class="num mut">30 nov</td>
               <td class="mut">—</td>
-              <td class="mut">Housing · sin fecha, Pruebas · sin fecha</td>
+              <td class="mut">Housing, Sin fecha; Pruebas eléctricas, Sin fecha</td>
               <td class="num mut">18 ene</td>
-            </tr><tr>
-              <td class="nm">T7093<small>Unidad condensadora · FBO-MBZX0400M6C</small></td>
-              <td class="mut num">—</td>
+            </tr><tr><td class="eq"><b>T7093</b><small>Unidad condensadora</small><small>FBO-MBZX0400M6C</small></td>
+              <td class="num mut">—</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">11 nov</td>
-            </tr><tr>
-              <td class="nm">T7094<small>Unidad condensadora · FBO-MBZX0300M6C</small></td>
-              <td class="mut num">—</td>
+            </tr><tr><td class="eq"><b>T7094</b><small>Unidad condensadora</small><small>FBO-MBZX0300M6C</small></td>
+              <td class="num mut">—</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">11 nov</td>
-            </tr><tr>
-              <td class="nm">T7095<small>Unidad condensadora · FBO-MBZX0450M6C</small></td>
-              <td class="mut num">—</td>
+            </tr><tr><td class="eq"><b>T7095</b><small>Unidad condensadora</small><small>FBO-MBZX0450M6C</small></td>
+              <td class="num mut">—</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">11 nov</td>
-            </tr><tr>
-              <td class="nm">TM1501<small>Unidad condensadora · BCUCZ0300FS.1/LLB0U.M</small></td>
-              <td class="mut num">—</td>
+            </tr><tr><td class="eq"><b>TM1501</b><small>Unidad condensadora</small><small>BCUCZ0300FS.1/LLB0U.M</small></td>
+              <td class="num mut">—</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">6 nov</td>
-            </tr><tr>
-              <td class="nm">TM1548<small>MER-TCLT2</small></td>
-              <td class="mut num">—</td>
+            </tr><tr><td class="eq"><b>TM1548</b><small></small><small>MER-TCLT2</small></td>
+              <td class="num mut">—</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">1 dic</td>
-            </tr><tr>
-              <td class="nm">TM1549<small>MER-TCMT2</small></td>
-              <td class="mut num">—</td>
+            </tr><tr><td class="eq"><b>TM1549</b><small></small><small>MER-TCMT2</small></td>
+              <td class="num mut">—</td>
               <td class="mut">—</td>
               <td class="mut">—</td>
               <td class="num rojo">1 dic</td>
-            </tr></table></div><div class="nota">En pausa y fuera de esta página: <b>SIN OT - FIM-3000-IWC + Condensador remoto</b>.</div>
-
-<h2>Qué llega y cuándo</h2>
-<div class="sem hoy"><div class="cab">Esta semana<span>30 nov al 5 dic</span></div><span class="chip ambar" title="Unidad condensadora"><b>TM1588</b> Planos<span class="d">3 dic</span></span><span class="chip ambar" title="Condensador remoto"><b>TM1602</b> Material<span class="d">4 dic</span></span><span class="chip ambar" title="Unidad condensadora"><b>TM1591</b> Material<span class="d">4 dic</span></span><span class="chip ambar" title="Unidad condensadora"><b>TM1590</b> Material<span class="d">4 dic</span></span><span class="chip ambar" title="Unidad condensadora"><b>TM1592</b> Material<span class="d">4 dic</span></span><span class="chip ambar" title="Unidad condensadora"><b>TM1582</b> Planos<span class="d">4 dic</span></span></div><div class="sem"><div class="cab">La próxima<span>7 dic al 12 dic</span></div><span class="chip" title="Condensador remoto"><b>TM1602</b> Planos<span class="d">9 dic</span></span><span class="chip" title="Unidad condensadora"><b>TM1591</b> Planos<span class="d">10 dic</span></span><span class="chip" title="Unidad condensadora"><b>TM1590</b> Planos<span class="d">10 dic</span></span><span class="chip" title="Unidad condensadora"><b>TM1592</b> Planos<span class="d">10 dic</span></span><span class="chip" title="Rack de compresores"><b>TM1494</b> Planos<span class="d">11 dic</span></span></div><div class="sem"><div class="cab">Sem. 14 dic<span>14 dic al 19 dic</span></div><span class="chip" title="Unidad condensadora"><b>TM1579</b> Planos<span class="d">14 dic</span></span><span class="chip" title="Rack de compresores"><b>TM1603</b> Material<span class="d">17 dic</span></span></div><div class="sem"><div class="cab">Sem. 21 dic<span>21 dic al 26 dic</span></div><span class="chip" title="Unidad condensadora"><b>TM1581</b> Planos<span class="d">22 dic</span></span></div><div class="sem"><div class="cab">Sem. 28 dic<span>28 dic al 2 ene</span></div><span class="chip" title="Rack de compresores"><b>TM1603</b> Planos<span class="d">31 dic</span></span></div>
-
-<h2>Equipo por equipo</h2>
-<div class="tscroll"><table><tr>
-      <th>Equipo</th>
-      <th>Lista de material</th>
-      <th>Planos</th>
-      <th class="num">Prometido al cliente</th>
-    </tr><tr>
-          <td class="nm">TM1582<small>Unidad condensadora · BCUCR20FS.2/MFB2DL.M</small></td>
-          <td><span class="pill p-verde">✔ Ya está</span> <span class="mut">desde el 25 nov</span></td>
-          <td><span class="pill p-ambar">Llega el 4 dic</span></td>
-          <td class="num mut">9 ene</td>
-        </tr><tr>
-          <td class="nm">TM1588<small>Unidad condensadora · BCUCR15FS.2/MFB4XL.M</small></td>
-          <td><span class="pill p-verde">✔ Ya está</span> <span class="mut">desde el 26 nov</span></td>
-          <td><span class="pill p-ambar">Llega el 3 dic</span></td>
-          <td class="num mut">31 dic</td>
-        </tr><tr>
-          <td class="nm">TM1590<small>Unidad condensadora · WCZ-020C-M6C</small></td>
-          <td><span class="pill p-ambar">Llega el 4 dic</span></td>
-          <td><span class="pill p-azul">Llega el 10 dic</span></td>
-          <td class="num mut">29 dic</td>
-        </tr><tr>
-          <td class="nm">TM1591<small>Unidad condensadora · WCZ-030C-L6C</small></td>
-          <td><span class="pill p-ambar">Llega el 4 dic</span></td>
-          <td><span class="pill p-azul">Llega el 10 dic</span></td>
-          <td class="num mut">29 dic</td>
-        </tr><tr>
-          <td class="nm">TM1592<small>Unidad condensadora · WCZ-030C-M6C</small></td>
-          <td><span class="pill p-ambar">Llega el 4 dic</span></td>
-          <td><span class="pill p-azul">Llega el 10 dic</span></td>
-          <td class="num mut">29 dic</td>
-        </tr><tr>
-          <td class="nm">TM1602<small>Condensador remoto · RC-ACV710-72-H6</small></td>
-          <td><span class="pill p-ambar">Llega el 4 dic</span></td>
-          <td><span class="pill p-azul">Llega el 9 dic</span></td>
-          <td class="num mut">6 mar</td>
-        </tr><tr>
-          <td class="nm">TM1494<small>Rack de compresores · PRS-300-ML6C</small></td>
-          <td><span class="pill p-verde">✔ Ya está</span> <span class="mut">desde el 5 nov</span></td>
-          <td><span class="pill p-azul">Llega el 11 dic</span></td>
-          <td class="num mut">28 dic</td>
-        </tr><tr>
-          <td class="nm">TM1579<small>Unidad condensadora · UCAC-600B-H6D</small></td>
-          <td><span class="pill p-verde">✔ Ya está</span> <span class="mut">desde el 25 nov</span></td>
-          <td><span class="pill p-azul">Llega el 14 dic</span></td>
-          <td class="num mut">15 ene</td>
-        </tr><tr>
-          <td class="nm">TM1581<small>Unidad condensadora · BCUCR68FD.2/LFB4DL.M</small></td>
-          <td><span class="pill p-verde">✔ Ya está</span> <span class="mut">desde el 3 dic</span><div class="mini">Falta además: Diseño 3D</div></td>
-          <td><span class="pill p-azul">Llega el 22 dic</span></td>
-          <td class="num mut">9 ene</td>
-        </tr><tr>
-          <td class="nm">TM1603<small>Rack de compresores · MER-PRS-233-ML6D</small></td>
-          <td><span class="pill p-azul">Llega el 17 dic</span></td>
-          <td><span class="pill p-azul">Llega el 31 dic</span></td>
-          <td class="num mut">6 mar</td>
-        </tr><tr>
-          <td class="nm">T7096<small>Unidad enfriadora · HAN-HL6000EHQG/2</small></td>
-          <td><span class="gris" title="Sin documentos de este tipo registrados para este equipo">—</span><div class="mini">Falta además: Layout eléctrico, BOM Componentes Eléctricos…</div></td>
-          <td><span class="gris" title="Sin documentos de este tipo registrados para este equipo">—</span></td>
-          <td class="num rojo">20 nov</td>
-        </tr></table></div>
-
-<h2>Lo que va tarde</h2>
-<div class="tscroll"><table><tr>
-          <th>Equipo</th><th>Qué falta</th><th>Frena</th>
-          <th class="num">Lleva</th><th>Quién lo trae</th><th>Por qué</th>
-        </tr><tr>
-              <td class="nm">TM1602</td>
-              <td>BOM Materiales enviados por separado</td>
-              <td class="mut">Embalaje</td>
-              <td class="num rojo">1 día</td>
-              <td class="mut">Ivan</td>
-              <td class="mut">—</td>
-            </tr><tr>
-              <td class="nm">TM1602</td>
-              <td>BOM Componentes Principales</td>
-              <td class="mut">Montaje</td>
-              <td class="num rojo">1 día</td>
-              <td class="mut">Ivan</td>
-              <td class="mut">—</td>
-            </tr><tr>
-              <td class="nm">TM1591</td>
-              <td>BOM Tornillería</td>
-              <td class="mut">Montaje</td>
-              <td class="num rojo">1 día</td>
-              <td class="mut">Juan Jesus Roldan Leyva</td>
-              <td class="mut">—</td>
-            </tr><tr>
-              <td class="nm">TM1590</td>
-              <td>BOM Tornillería</td>
-              <td class="mut">Montaje</td>
-              <td class="num rojo">1 día</td>
-              <td class="mut">Juan Jesus Roldan Leyva</td>
-              <td class="mut">—</td>
-            </tr><tr>
-              <td class="nm">TM1592</td>
-              <td>BOM Tornillería</td>
-              <td class="mut">Montaje</td>
-              <td class="num rojo">1 día</td>
-              <td class="mut">Juan Jesus Roldan Leyva</td>
-              <td class="mut">—</td>
-            </tr></table></div>
-
-<h2>Equipos que acaban de entrar <em>todavía sin fechas</em></h2>
-<div class="tscroll"><table><tr><th>Equipo</th><th class="num">Entró</th><th class="num">Prometido al cliente</th></tr><tr>
-              <td class="nm">4 × Unidad condensadora<small>T7072, T7073, T7074, T7075</small></td>
-              <td class="mut num">23 sep</td>
-              <td class="mut num">30 sep</td>
-            </tr><tr>
-              <td class="nm">T7076<small>Unidad condensadora · FBO-MBZX0100M6C</small></td>
-              <td class="mut num">24 sep</td>
-              <td class="mut num">1 oct</td>
-            </tr><tr>
-              <td class="nm">T7078<small>Unidad condensadora · FBO-MBZXH151M6C</small></td>
-              <td class="mut num">28 sep</td>
-              <td class="mut num">5 oct</td>
-            </tr><tr>
-              <td class="nm">TM1517<small>Unidad condensadora · HUCZ-0600-M6D</small></td>
-              <td class="mut num">27 oct</td>
-              <td class="mut num">3 nov</td>
-            </tr><tr>
-              <td class="nm">Nuevo proyecto<small></small></td>
-              <td class="mut num">23 nov</td>
-              <td class="mut num">-</td>
-            </tr></table></div><div class="nota">Ingeniería apenas los recibió y todavía no les pone fechas. En cuanto las tengan aparecen arriba.</div>
+            </tr></tbody></table></div>
+  <p class="nota">Salen de aquí cuando Planeación los anota en
+  <b>Entradas_a_Produccion.xlsx</b>: un renglón por equipo, o por proceso, con la fecha en que
+  entró.</p>
+  <p class="nota">En pausa y fuera de esta página: <b>SIN OT - FIM-3000-IWC + Condensador remoto</b>.</p>
+</details>
 
 <footer>
-Lo que Ingeniería entrega sale de su sistema; nadie lo escribe a mano.
-<b>Lo que ya se metió a planta</b> sale de <b>Entradas_a_Produccion.xlsx</b>, que
-llena Planeación: una fila por equipo (o por proceso) con la fecha en que entró.
-<br>
+Lo que Ingeniería entrega sale de su sistema; nadie lo escribe a mano. Lo que ya se ingresó a
+planta sale de <b>Entradas_a_Produccion.xlsx</b>, que llena Planeación.
 Los días de espera se cuentan de lunes a sábado.
 </footer>
+<script>(function(){try{document.querySelectorAll('details[data-k]').forEach(function(d){
+var k='pl-'+d.dataset.k,v=localStorage.getItem(k);if(v!==null)d.open=v==='1';
+d.addEventListener('toggle',function(){try{localStorage.setItem(k,d.open?'1':'0')}catch(e){}});
+})}catch(e){}})();</script>
 </body></html>
